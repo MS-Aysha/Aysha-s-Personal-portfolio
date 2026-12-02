@@ -1,0 +1,76 @@
+/* Hospital Management System - project page */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2a0f6b, #7a1fa2 50%, #e0457b);
+  background-attachment: fixed;
+}
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 22px 60px;
+}
+
+.back {
+  color: #ffd86f;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 24px 0 4px;
+  font-size: 36px;
+}
+
+h2 {
+  margin: 34px 0 8px;
+  font-size: 22px;
+  color: #ffd86f;
+}
+
+.tag {
+  margin-top: 0;
+  color: #ece4ff;
+}
+
+p,
+li {
+  color: #f3edff;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+figure {
+  margin: 20px 0;
+}
+
+figure img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+figcaption {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 14px;
+  color: #ece4ff;
+}

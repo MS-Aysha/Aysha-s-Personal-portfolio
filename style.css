@@ -1,0 +1,717 @@
+/* =====================================================
+   M.S. Aysha - Portfolio
+   style.css
+   -----------------------------------------------------
+   1.  Colours and basic settings
+   2.  Background
+   3.  Page layout
+   4.  Sidebar and menu
+   5.  Panels (sections)
+   6.  Home section
+   7.  About section
+   8.  Education section
+   9.  Skills section
+   10. Projects and Certificates cards
+   11. Contact section
+   12. Footer
+   13. Tablet and mobile screens
+   ===================================================== */
+
+
+/* ---------- 1. Colours and basic settings ---------- */
+
+:root {
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --edge: rgba(148, 163, 184, 0.25);
+  --text: #f1f5f9;
+  --soft: #cbd5e1;
+
+  --gradient-1: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  --gradient-2: linear-gradient(135deg, #14b8a6, #0e7490);
+  --gradient-3: linear-gradient(135deg, #6366f1, #4338ca);
+  --gradient-4: linear-gradient(135deg, #10b981, #047857);
+  --gradient-5: linear-gradient(135deg, #38bdf8, #0369a1);
+  --gradient-6: linear-gradient(135deg, #64748b, #334155);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  background: #0b1220;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Gradient colours for the small icon boxes */
+.g1 { background: var(--gradient-1); }
+.g2 { background: var(--gradient-2); }
+.g3 { background: var(--gradient-3); }
+.g4 { background: var(--gradient-4); }
+.g5 { background: var(--gradient-5); }
+.g6 { background: var(--gradient-6); }
+
+
+/* ---------- 2. Background (moving coloured circles) ---------- */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #0b1220, #111c33 50%, #172a4d 100%);
+  overflow: hidden;
+}
+
+.o {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 14s ease-in-out infinite;
+}
+
+.o1 {
+  width: 420px;
+  height: 420px;
+  background: #2563eb;
+  top: -120px;
+  left: -100px;
+}
+
+.o2 {
+  width: 380px;
+  height: 380px;
+  background: #0891b2;
+  bottom: -100px;
+  right: -80px;
+  animation-delay: 3s;
+}
+
+.o3 {
+  width: 320px;
+  height: 320px;
+  background: #4f46e5;
+  top: 40%;
+  left: 45%;
+  animation-delay: 6s;
+}
+
+.o4 {
+  width: 300px;
+  height: 300px;
+  background: #14b8a6;
+  top: 10%;
+  right: 5%;
+  opacity: 0.2;
+  animation-delay: 9s;
+}
+
+@keyframes drift {
+  50% {
+    transform: translate(50px, 40px) scale(1.12);
+  }
+}
+
+
+/* ---------- 3. Page layout (sidebar + main content) ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 26px;
+  max-width: 1280px;
+  margin: auto;
+  padding: 26px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+
+/* ---------- 4. Sidebar and menu ---------- */
+
+.side {
+  position: sticky;
+  top: 26px;
+  height: calc(100vh - 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 22px;
+  border-radius: 30px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.27);
+}
+
+.side-top {
+  text-align: center;
+  width: 100%;
+}
+
+/* Round profile photo */
+.avatar {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 14px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(#3b82f6, #14b8a6, #7dd3fc, #3b82f6);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #172554;
+}
+
+.avatar span {
+  position: relative;
+  font-weight: 800;
+  font-size: 25px;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.side h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.role-line {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+/* Menu links */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin: 26px 0;
+}
+
+nav a {
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--soft);
+  transition: 0.2s;
+}
+
+nav a:hover {
+  background: var(--glass-strong);
+  color: #ffffff;
+}
+
+nav a.active {
+  background: var(--gradient-1);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.33);
+}
+
+/* "Email me" button at the bottom of the sidebar */
+.side-cta {
+  margin-top: auto;
+  width: 100%;
+  padding: 13px;
+  text-align: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #38bdf8, #3b82f6);
+  color: #0b1220;
+  font-weight: 700;
+}
+
+/* The ☰ button is only shown on small screens */
+.menu-toggle {
+  display: none;
+}
+
+
+/* ---------- 5. Panels (every section uses this box) ---------- */
+
+.panel {
+  padding: 38px;
+  border-radius: 30px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.panel h2 {
+  margin: 4px 0 20px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.panel p {
+  margin: 0 0 14px;
+  color: var(--soft);
+}
+
+/* Small coloured title above each heading */
+.label {
+  margin: 0 !important;
+  font-size: 12px !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: linear-gradient(90deg, #7dd3fc, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+
+/* ---------- 6. Home section ---------- */
+
+.hero {
+  padding: 60px 44px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 30px;
+  background: var(--glass-strong);
+  border: 1px solid var(--edge);
+  font-size: 13px;
+}
+
+.hero h1 {
+  margin: 22px 0;
+  font-size: clamp(36px, 5.2vw, 64px);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.hero h1 b {
+  background: linear-gradient(135deg, #93c5fd, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #5eead4, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero > p {
+  max-width: 560px;
+  font-size: 17px;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn {
+  padding: 13px 26px;
+  border-radius: 40px;
+  font-weight: 600;
+  border: 1px solid var(--edge);
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.solid {
+  background: var(--gradient-1);
+  border: 0;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+}
+
+.glass {
+  background: var(--glass-strong);
+}
+
+.glass:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+
+/* ---------- 7. About section ---------- */
+
+.two {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.infos {
+  display: grid;
+  gap: 12px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
+}
+
+.info i {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.info small {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+  line-height: 1.2;
+}
+
+.info b {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+
+/* ---------- 8. Education section ---------- */
+
+.tl {
+  display: flex;
+  gap: 20px;
+  position: relative;
+}
+
+/* Glowing dot on the left */
+.tl > i {
+  width: 16px;
+  height: 16px;
+  margin-top: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7dd3fc, #3b82f6);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.tl h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.sub {
+  margin: 4px 0 10px !important;
+  color: #7dd3fc !important;
+  font-weight: 600;
+}
+
+/* Small rounded tags (used in Education and Skills) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips span {
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  background: var(--glass-strong);
+  border: 1px solid var(--edge);
+}
+
+
+/* ---------- 9. Skills section ---------- */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sk {
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
+  transition: 0.25s;
+}
+
+.sk:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sk i {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.sk h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+
+/* ---------- 10. Projects and Certificates cards ---------- */
+
+/* Two cards in each row */
+.projects,
+.certs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+/* One card = name on the left, button on the right */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
+  transition: 0.25s;
+}
+
+.item:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* "View PDF" / "View project" button */
+.view {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  background: var(--gradient-1);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.27);
+}
+
+.view:hover {
+  filter: brightness(1.1);
+}
+
+/* Grey button when the file is not ready yet */
+.view.off {
+  background: var(--glass-strong);
+  box-shadow: none;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+
+/* ---------- 11. Contact section ---------- */
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mail {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 16px 34px;
+  border-radius: 50px;
+  background: var(--gradient-1);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(15px, 2.6vw, 20px);
+  box-shadow: 0 12px 34px rgba(59, 130, 246, 0.4);
+  word-break: break-all;
+}
+
+.mail:hover {
+  transform: translateY(-3px);
+}
+
+.contact .actions {
+  justify-content: center;
+}
+
+
+/* ---------- 12. Footer ---------- */
+
+footer {
+  padding: 6px;
+  text-align: center;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+
+/* ---------- 13. Tablet and mobile screens ---------- */
+
+/* Tablets and small laptops: the sidebar becomes a top bar */
+@media (max-width: 960px) {
+
+  .app {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .side {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    height: auto;
+    flex-direction: column;
+    padding: 12px 16px;
+    border-radius: 24px;
+  }
+
+  .side-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    padding: 2px;
+  }
+
+  .avatar::before {
+    inset: 2px;
+  }
+
+  .avatar span {
+    font-size: 11px;
+  }
+
+  .avatar img {
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+  }
+
+  .side h2 {
+    font-size: 17px;
+  }
+
+  .role-line {
+    font-size: 11px;
+  }
+
+  /* Navigation stays visible on smaller screens; no JavaScript menu is needed. */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 14px 0 6px;
+  }
+
+  .side-cta {
+    display: none;
+  }
+
+  .panel {
+    padding: 26px 22px;
+  }
+
+  .hero {
+    padding: 40px 24px;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Phones: everything in one column */
+@media (max-width: 600px) {
+
+  .skills,
+  .projects,
+  .certs {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

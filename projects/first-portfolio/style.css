@@ -1,0 +1,122 @@
+
+body{
+	background-color: #200106;
+	margin-right: 200px;
+	margin-left: 200px;
+	text-align: center;
+	width: 800px;
+	font-size: 20px;
+
+}
+
+
+
+
+ul,li,h1{
+	display: inline;
+
+}
+
+nav{
+
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background-color: deeppink;
+	margin:10px;
+	padding:5px ;
+	border-radius: 20px;
+	color: white;
+	text-align: right;
+}
+
+
+a{
+	
+padding: 5px;
+color: white;
+text-decoration: none;
+}
+
+a:hover{
+	color: blue;
+}
+
+.h{
+	color: deeppink;
+	text-align: center;
+	height: 200px;
+	
+	padding: 20px;
+}	
+
+
+
+.h2{
+	color: deeppink;
+	text-decoration: underline;
+	
+	
+}
+
+.A{
+	text-decoration: underline;
+	color: deeppink;
+}
+
+.C{
+	text-decoration: underline;
+	color: deeppink;
+}
+
+.box{
+	height: 500px;
+    color: white;
+	
+	justify-content: center;
+	}
+
+	.email{
+		color: white;
+	}
+
+footer{
+	background-color: black;
+	color: white;
+	text-align: center;
+	padding: 10px;
+}
+
+.profile img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #d23535;
+}
+.container{
+	text-align: center;
+	border:  solid  2px;
+	margin-left: 200px;
+	margin-right: 200px;
+	background-color: whitesmoke;
+	padding: 50px;
+
+
+}
+.form-control{
+	
+	margin-bottom: 15px;
+}
+.form-control label{
+	display: block;
+	margin-bottom: 5px;
+}
+.form-control input{
+	width: 100%;
+	padding: 8px;
+}
+.error{
+	color: red;
+	font-size: 12px;
+}
